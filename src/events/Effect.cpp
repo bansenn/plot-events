@@ -17,7 +17,6 @@
 #include "util/JsonUtil.h"
 
 std::string MoneyEffect::apply(GameContext& ctx) const {
-    const ConfigManager& cfg = ctx.config;
     if (amount_ >= 0) {
         ctx.player->wallet().add(amount_);
         return "现金 +" + std::to_string(amount_);
@@ -94,6 +93,22 @@ std::string StudyEffect::apply(GameContext& ctx) const {
            "（当前 " + std::to_string(ctx.player->studyScore()) + "）";
 }
 
+std::string StaminaEffect::apply(GameContext& ctx) const {
+    if (delta_ >= 0) {
+        ctx.player->energy().add(delta_);
+        return "体力 +" + std::to_string(delta_) + "（当前 " +
+               std::to_string(ctx.player->energy().get()) + "）";
+    }
+    int want = -delta_;
+    int before = ctx.player->energy().get();
+    bool ok = ctx.player->energy().spend(want);
+    int real = before - ctx.player->energy().get();
+    std::string msg = "体力 -" + std::to_string(real) + "（当前 " +
+                      std::to_string(ctx.player->energy().get()) + "）";
+    if (!ok) msg += "（体力不够，硬撑着做完）";
+    return msg;
+}
+
 std::string ScheduledEffect::apply(GameContext& ctx) const {
     int due = ctx.time->week() + weeks_;
     ctx.events->scheduleEffect(due, effectJson_);
@@ -141,6 +156,8 @@ std::unique_ptr<IEffect> EffectFactory::create(const Json& j) {
                                             ju::getOr(j, "qty", 1));
     if (type == "study")
         return std::make_unique<StudyEffect>(ju::getOr(j, "delta", 0));
+    if (type == "stamina")
+        return std::make_unique<StaminaEffect>(ju::getOr(j, "delta", 0));
     if (type == "scheduled")
         return std::make_unique<ScheduledEffect>(ju::getOr(j, "weeks", 1), j.value("effect", Json::object()));
     if (type == "if") {

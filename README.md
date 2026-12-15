@@ -1,7 +1,7 @@
 # 《黄埔江上又一人》· 校园浮生录
 
 > 面向对象程序设计课程项目 · 模拟经营方向（类《北京浮生记》）
-> 上海书大校园舞台 · 16+2 周学期制 · 钱 / 学业 / 人际 三线经营
+> 上海大学校园舞台（上大路 99 号 · 泮池 · 钱伟长图书馆 · 菊文化节）· 16+2 周学期制 · 钱 / 学业 / 人际 三线经营
 
 **一句话**：大一新生决定这学期不再向家里要钱，在 16 个教学周 + 2 周考试周（共 18 周）里跑地点、看行情、低买高卖、打工、学习、社交，期末攒够下学期的学费，并决定自己成为什么样的人。
 
@@ -17,7 +17,7 @@ build.bat
 cd build
 huangpu_sim.exe        REM 游戏本體（控制台垂直切片）
 huangpu_simulate.exe   REM headless 模拟器（不开窗口直接跑批）
-huangpu_tests.exe      REM 规则测试（151 项断言）
+huangpu_tests.exe      REM 规则测试（160 项断言）
 ```
 
 也可以用 CMake（组员用 IDE / 其它机器时）：
@@ -72,12 +72,13 @@ huangpu_simulate.exe --simulate 1000 --seed 42 --strategy all --out sim_result.c
   股力越高 K 线越偏向赚钱（收阴概率 62%→最低 25%）；杠杆爆仓欠债 ≥ ¥3,000 → 《破产清算》。
 - **市场**：6 地点 × 12 商品，`mid = base × 地点系数 × 季节 × 周趋势 × 事件冲击 × 日噪声`，
   每日限购，背包 30 格；期中（第 8 周）与考试季（15~18 周）教材/咖啡/打印额度暴涨。
-- **事件**：5 固定节点（开学/期中第 8 周/双十一第 10 周/考试周 17、18 周）+ 10 随机事件
-  + 3 条 NPC 小线，全部 JSON 数据驱动。
+- **事件**：6 固定节点（开学/期中第 8 周/双十一第 10 周/菊文化节第 11 周/考试周 17、18 周）+ 19 随机事件
+  + 3 条 NPC 小线（各 2 段，共 6 段），全部 JSON 数据驱动；NPC 剧情按好感门槛 + 地点条件触发。
 - **情报**：室友每周一条，80% 准确（先于行情生成，直接影响下周趋势）。
 - **结局**（endings.json 按 priority 判定，条件与事件共用一套 Condition 体系；
   v2 经济重校准，目标线见 data/balance.json）：
   - 《破产清算》：炒股爆仓欠债 ≥ ¥3,000（priority 0，可提前触发）
+  - 《钱伟长图书馆的第四个秋天》：平时分 ≥ 90 + 总资产 ≥ ¥45,000 + 不挂科（学术线）
   - 《站稳脚跟》：总资产 ≥ ¥50,000 + 不挂科 + 任一 NPC 好感 ≥ 60
   - 《校园合伙人》（隐藏）：总资产 ≥ ¥60,000 + 学姐 ≥ 80 + 社团 flag
   - 《账单之外》：以上都不满足（不是 Game Over，是带遗憾的开放结局）
@@ -88,7 +89,7 @@ HuangpuSim/
   CMakeLists.txt  build.bat  run_demo.bat  README.md
   include/ src/            ← 代码（include/core economy player events story time ui save simulate util）
   main/                    ← main_console.cpp（游戏）/ main_simulate.cpp（模拟器）
-  tests/test_main.cpp      ← 151 项规则断言（钱守恒/容量/价格边界/存档往返/结局判定/模拟不变量/新系统联调）
+  tests/test_main.cpp      ← 160 项规则断言（钱守恒/容量/价格边界/存档往返/结局判定/模拟不变量/新系统联调）
   data/                    ← balance goods locations events npcs endings（全部数据驱动，改数值不重编译）
   third_party/nlohmann/    ← 内置 JSON 单头（离线可编译）
   docs/                    ← 组长交付说明 / 架构说明 / 存档格式 / 模拟数据

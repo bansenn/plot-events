@@ -3,7 +3,7 @@
   {
     "id": "w1_opening", "type": "fixed", "week": 1, "once": true,
     "name": "开学 · 十六周教学，两场考试",
-    "text": "9 月的第一个周一，你把爸妈给的生活费数了三遍：3000 块。室友阿灿躺在床上刷手机：『听说这学期你不打算要家里钱了？十六个教学周，再加第 17、18 周的考试周——黄浦江边上，又多一个赶日子的人。』",
+    "text": "9 月的第一个周一，上大路 99 号，你拖着行李箱从校门进来，爸妈给的生活费在口袋里数了三遍：3000 块。室友阿灿躺在床上刷手机：『听说这学期你不打算要家里钱了？十六个教学周，再加第 17、18 周的考试周——黄浦江边上，又多一个赶日子的人。』",
     "choices": [
       {
         "text": "在账本第一页写下目标：期末攒够下学期学费",
@@ -15,7 +15,7 @@
   {
     "id": "w8_midterm", "type": "fixed", "week": 8, "once": true,
     "name": "期中 · 高压预警",
-    "text": "第 8 周，教学周过半，期中成绩预警名单贴在教务系统首页。倒卖赚的钱不能替你考试——这段时间图书馆的座位突然变得很抢手，打印额度也涨价了。",
+    "text": "第 8 周，教学周过半，期中成绩预警名单贴在教务系统首页。倒卖赚的钱不能替你考试——钱伟长图书馆的座位突然变得很抢手，圆楼四楼的灯亮到闭馆，打印额度也涨价了。",
     "choices": [
       {
         "text": "泡三天图书馆，冲刺复习",
@@ -42,7 +42,7 @@
   {
     "id": "w17_exam1", "type": "fixed", "week": 17, "once": true,
     "name": "考试周 · 第一波",
-    "text": "第 17 周，教学周结束，考试周开始。图书馆通宵自习室一座难求，咖啡券和打印额度成了硬通货——而你的账本，也翻到了最后几页。",
+    "text": "第 17 周，教学周结束，考试周开始。钱伟长图书馆的通宵自习室一座难求，圆楼里整夜亮着灯，咖啡券和打印额度成了硬通货——而你的账本，也翻到了最后几页。",
     "choices": [
       {
         "text": "通宵复习，顺便把咖啡囤给熬夜的人",
@@ -167,8 +167,8 @@
   },
   {
     "id": "seat_war", "type": "random", "weight": 8, "cooldown": 3,
-    "name": "占座风波",
-    "text": "图书馆四楼，两张占座条在一张桌子上对峙。旁边的陈学长小声问：『同学，明天早上能帮我占个座吗？』",
+    "name": "圆楼占座",
+    "text": "钱伟长图书馆四楼，两张占座条在同一张桌子上对峙。圆楼的落地窗外是那圈樱花树，这个季节只剩枝条。旁边的陈学长小声问：『同学，明天早上能帮我占个座吗？我七点前赶不到。』",
     "conditions": [{ "type": "locationIs", "location": "library" }],
     "choices": [
       { "text": "帮他占座（早起排队）", "effects": [{ "type": "affinity", "npc": "senior", "delta": 8 }] },
@@ -360,7 +360,7 @@
   {
     "id": "senior_notes", "type": "npc", "npc": "senior", "minAffinity": 40, "once": true,
     "name": "学长的资料柜",
-    "text": "陈学长把一个文件夹拍在你面前：『我整理的考研资料，复印铺老板认我的名字。你帮我搬三天书，我带你去拿内部价。』",
+    "text": "钱伟长图书馆四楼，陈学长把一个文件夹拍在你面前：『我整理的考研资料，楼下复印铺的老板认我的名字。你帮我搬三天书，我带你去拿内部价。』",
     "conditions": [{ "type": "locationIs", "location": "library" }],
     "choices": [
       {
@@ -376,7 +376,7 @@
   {
     "id": "inner_ticket", "type": "npc", "npc": "xuejie", "minAffinity": 60, "once": true,
     "name": "学姐的内部票",
-    "text": "菊文化节前夜，苏晴神秘地压低声音：『社团内部票，渠道价给你。外面抢破头的那场演出——你敢不敢接？』",
+    "text": "菊文化节前夜，泮池边刚搭好的摊位还没撤，苏晴神秘地压低声音：『社团内部票，渠道价给你。外面抢破头的那场演出——你敢不敢接？』",
     "conditions": [{ "type": "locationIs", "location": "club" }],
     "choices": [
       {
@@ -384,6 +384,125 @@
         "effects": [{ "type": "flag", "flag": "inner_ticket" }]
       },
       { "text": "『太冒险了，算了』", "effects": [] }
+    ]
+  },
+  {
+    "id": "w11_chrysanthemum", "type": "fixed", "week": 11, "once": true,
+    "name": "菊文化节 · 泮池边的菊瀑",
+    "text": "第 11 周，上海大学菊文化节开幕。泮池边的菊瀑一年只开这一次——从 2003 年办到今天，花是同样的花，看花的人换了一届又一届。社团的文创摊位沿着池边排开，游客举着手机找角度，而你在心里算：一个上午能卖出多少枚菊纹徽章。",
+    "choices": [
+      {
+        "text": "守在摊位，把文创卖给来看花的游客",
+        "effects": [
+          { "type": "priceShock", "goods": "badge", "mult": 1.5, "days": 4 },
+          { "type": "priceShock", "goods": "show_ticket", "mult": 1.3, "days": 4 }
+        ]
+      },
+      {
+        "text": "陪阿灿逛一圈，在菊瀑前拍张照",
+        "effects": [{ "type": "affinity", "npc": "roommate", "delta": 8 }]
+      }
+    ]
+  },
+  {
+    "id": "pond_walk", "type": "random", "weight": 9, "cooldown": 4,
+    "name": "泮池边的半圈",
+    "text": "从钱伟长图书馆出来，二楼上海大学博物馆的海派文化展刚闭馆，天已经黑了。泮池边有人在背书，有人在跑步，水面映着东区那栋圆楼的灯。你沿着池边走了半圈，脑子里那堆背不下来的公式忽然排上了队。",
+    "conditions": [
+      { "type": "locationIs", "location": "library" },
+      { "type": "weekBetween", "min": 1, "max": 18 }
+    ],
+    "choices": [
+      {
+        "text": "在长椅上把今晚的内容再过一遍",
+        "effects": [
+          { "type": "study", "delta": 4 },
+          { "type": "stamina", "delta": -5 }
+        ]
+      },
+      {
+        "text": "什么也不想，走完这半圈就回去睡",
+        "effects": [{ "type": "stamina", "delta": 15 }]
+      }
+    ]
+  },
+  {
+    "id": "metro_last", "type": "random", "weight": 9, "cooldown": 4,
+    "name": "上大路站的末班车",
+    "text": "西门的夜市收摊，你看了眼手机：7 号线上大路站的末班车还剩二十分钟。旁边两个同学在商量打车回校——走回去要四十分钟，打车要三十块。",
+    "conditions": [
+      { "type": "locationIs", "location": "westgate" },
+      { "type": "weekBetween", "min": 3, "max": 18 }
+    ],
+    "choices": [
+      {
+        "text": "掐着点跑进地铁站",
+        "effects": [{ "type": "stamina", "delta": -10 }]
+      },
+      {
+        "text": "跟人拼车回校，顺便把货带回去",
+        "effects": [
+          { "type": "money", "amount": -30 },
+          { "type": "stamina", "delta": 5 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bro_plan", "type": "npc", "npc": "roommate", "minAffinity": 80, "once": true,
+    "name": "阿灿的计划书",
+    "text": "阿灿把一张 A4 纸拍在桌上，标题是『二手工坊：下学期干一票』。他把钱包里仅有的 150 块推到你面前：『份子钱。我知道不多，但我不想整个大学只会倒卖二手。』",
+    "conditions": [
+      { "type": "locationIs", "location": "dorm" },
+      { "type": "weekBetween", "min": 12, "max": 18 }
+    ],
+    "choices": [
+      {
+        "text": "『干了。账我来记。』",
+        "effects": [
+          { "type": "flag", "flag": "bro_partner" },
+          { "type": "money", "amount": 150 }
+        ]
+      },
+      { "text": "『下学期再说吧，我这学期先把钱挣够。』", "effects": [] }
+    ]
+  },
+  {
+    "id": "senior_exam", "type": "npc", "npc": "senior", "minAffinity": 70, "once": true,
+    "name": "学长的最后一次占座",
+    "text": "圆楼闭馆前，陈学长把一整袋资料塞进你怀里：『我上岸了，这些留着也是废纸。记得啊，考研不是比谁起得早，是比谁先想清楚要走哪条路。』资料上有他三年的批注。",
+    "conditions": [
+      { "type": "locationIs", "location": "library" },
+      { "type": "weekBetween", "min": 15, "max": 18 }
+    ],
+    "choices": [
+      {
+        "text": "收下，郑重地道一声谢",
+        "effects": [
+          { "type": "item", "goods": "kaoyan_notes", "qty": 3 },
+          { "type": "study", "delta": 4 }
+        ]
+      },
+      { "text": "『这太贵重了，我买你的。』", "effects": [{ "type": "money", "amount": -200 }, { "type": "study", "delta": 2 }] }
+    ]
+  },
+  {
+    "id": "xuejie_stall", "type": "npc", "npc": "xuejie", "minAffinity": 80, "once": true,
+    "name": "菊文化节的摊位分成",
+    "text": "菊文化节散场，苏晴抱着收款码的打印单过来：『文创摊位的账，我们各一半。你当初肯在门口站一整天，这笔钱你拿着踏实。』",
+    "conditions": [
+      { "type": "locationIs", "location": "club" },
+      { "type": "weekBetween", "min": 10, "max": 14 }
+    ],
+    "choices": [
+      {
+        "text": "收下分成，顺便问她下学期还做不做",
+        "effects": [
+          { "type": "money", "amount": 400 },
+          { "type": "flag", "flag": "stall_done" }
+        ]
+      },
+      { "text": "『不用，摊位是社团的。』", "effects": [{ "type": "affinity", "npc": "xuejie", "delta": 10 }] }
     ]
   }
 ]
